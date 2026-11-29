@@ -31,3 +31,4 @@ vosk-model-*/
 
 # OS
 .DS_Store
+*.apk
