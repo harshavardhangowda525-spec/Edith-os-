@@ -286,5 +286,10 @@ private fun WifiAudioCard(graph: AppGraph, onResult: (String) -> Unit) {
                 onResult("Wi-Fi config: ${graph.device.describe(r)}")
             }
         }, Modifier.fillMaxWidth(), enabled = ssid.isNotBlank())
+        if (com.infinitywebapps.edith.BuildConfig.DEBUG) {
+            var show by remember { mutableStateOf(false) }
+            TextButton({ show = !show }) { Text(if (show) "Hide audio token" else "Show audio token (debug build only)", style = Type.small) }
+            if (show) Text(graph.secrets.get(SecretStore.AUDIO_TOKEN) ?: "No token yet - tap Send to glasses first", style = Type.mono)
+        }
     }
 }

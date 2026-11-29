@@ -60,7 +60,7 @@ Header 10 bytes + CRC 2 bytes = 12 bytes overhead per frame.
 
 | Limit | Value |
 |-------|-------|
-| Max reassembled payload | 8192 bytes |
+| Max reassembled payload | 8192 bytes (phone); 2048 bytes and 64 fragments on the ESP32 |
 | Max fragments | 255 |
 | Concurrent reassemblies per receiver | 4 |
 | Reassembly timeout | 3000 ms (incomplete message dropped) |
@@ -160,7 +160,7 @@ device -> DEVICE_INFO  {"proto":1,"fw":"1.0.0","board":"esp32-wroom-32","id":"ED
 | 0x43 | LOG | →P | no | `{"lvl":"E","code":12,"msg":"I2S read failed"}` |
 | 0x50 | CONFIG_SET | →D | yes | any subset of `{"brightness":0-255,"contrast":0-255,"flipH":bool,"flipV":bool,"rotation":0\|180,"notifDur":5000,"timeout":30}` |
 | 0x51 | WIFI_CONFIG | →D | yes | `{"ssid":"...","pass":"...","host":"192.168.1.20","port":8787,"token":"<64 hex>"}` (BLE encrypted link only) |
-| 0x52 | SYSTEM | →D | yes | `{"action":"sleep"\|"wake"\|"display_off"\|"display_on"\|"reboot"\|"factory_reset","confirm":"<code>"}` |
+| 0x52 | SYSTEM | →D | yes | `{"action":"sleep"\|"wake"\|"display_off"\|"display_on"\|"dismiss"\|"reboot"\|"factory_reset","confirm":"<code>"}` |
 
 `factory_reset` requires `confirm` equal to the device id (e.g. `"EDITH-3F2A"`);
 the app only sends it after an explicit confirmation dialog.
@@ -191,8 +191,9 @@ the app only sends it after an explicit confirmation dialog.
 * Authentication:
   1. Server → device (text): `{"challenge":"<32 hex nonce>"}`
   2. Device → server (text): `{"auth":"<hex HMAC-SHA256(token, nonce)>","id":"EDITH-3F2A"}`
-  3. Server verifies; on failure it closes with code 4401. No audio is
-     accepted before success.
+  3. Server verifies and replies `{"ok":true}`; on failure it closes with
+     code 4401. No audio is accepted before success. A second client is
+     refused with 4403.
 * Audio frames (binary), PCM16 LE mono, 16 kHz, 512 samples (32 ms) per frame:
 
 ```
