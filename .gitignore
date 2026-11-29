@@ -1,0 +1,33 @@
+# Secrets
+.env
+*.keystore
+*.jks
+local.properties
+secrets.properties
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/*.iml
+android/captures/
+android/.kotlin/
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Models and audio (never commit recordings or large models)
+*.wav
+models/
+vosk-model-*/
+
+# OS
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  "name": "edith_core",
+  "version": "1.0.0",
+  "description": "Portable EDITH core: link protocol, framebuffer, renderer, display state machine. No Arduino dependencies; unit-tested natively.",
+  "frameworks": "*",
+  "platforms": "*"
+}
