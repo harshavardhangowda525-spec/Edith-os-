@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">EDITH</string>
+    <string name="notification_listener_label">EDITH notification sync</string>
+    <string name="channel_service">EDITH link</string>
+    <string name="channel_reminders">Reminders</string>
+</resources>
