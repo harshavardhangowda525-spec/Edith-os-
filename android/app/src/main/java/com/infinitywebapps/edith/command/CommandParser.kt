@@ -57,6 +57,9 @@ object CommandParser {
             return if (t != null) Intent.CreateReminder(t.at, text) else Intent.ReminderNeedsTime(text)
         }
 
+        // meeting phrases contain "next", so they must be matched before teleprompter "next line"
+        if (any(s, "next meeting", "next call", "next demo", "upcoming meeting", "my meeting", "calendar")) return Intent.ShowNextMeeting
+
         // teleprompter
         if (any(s, "open (the )?(teleprompter|prompter)", "show (the )?(teleprompter|prompter|script)")) return Intent.OpenTeleprompter
         if (any(s, "start scrolling", "start (the )?(teleprompter|prompter|script)", "begin scrolling", "scroll")) {
